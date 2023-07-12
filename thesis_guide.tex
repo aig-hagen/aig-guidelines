@@ -7,7 +7,11 @@
 \geometry{a4paper, paperheight=303mm, paperwidth=216mm, top=28mm, inner=32mm, outer=28mm, bottom=28mm, headsep=10mm, footskip=10mm, marginparwidth=2cm, marginparsep=3mm} %
 %
 \usepackage[automark,headsepline]{scrlayer-scrpage}
-\usepackage{lmodern}\usepackage{pdflscape}
+%\usepackage{mlmodern}
+%\usepackage{lmodern}
+%\usepackage{palatino}
+\usepackage{charter}
+\usepackage{pdflscape}
 
 %
 %
@@ -145,7 +149,7 @@ The regulations tell you many important aspects, especially organisational ones,
 \subsection{Typical Procedure}
 \begin{figure}[th!]
     \centering
-    \sffamily
+%    \sffamily
 %    \includegraphics[width=11.5cm]{flowchart.pdf}
 \definecolor{mycolor}{RGB}{00,76,151}
 \resizebox{\textwidth}{!}{\begin{tikzpicture}[very thick]
@@ -202,7 +206,7 @@ The regulations tell you many important aspects, especially organisational ones,
         \draw (l4.south) edge [theedge] (l5.north);
         
         % Layer 6
-        \node (l6) [box] at ([yshift=-\mydist]l5.south) {Finalize your thesis;\newline limited contact with your supervisor};
+        \node (l6) [box] at ([yshift=-\mydist]l5.south) {Finalize your thesis; limited contact with your supervisor};
         \draw (l5.south) edge [theedge] node [right, text width=5cm] {one month to\newline submission deadline} (l6.north);
         
         % Layer 5
