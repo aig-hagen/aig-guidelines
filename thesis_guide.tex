@@ -145,7 +145,78 @@ The regulations tell you many important aspects, especially organisational ones,
 \subsection{Typical Procedure}
 \begin{figure}[th!]
     \centering
-    \includegraphics[width=11.5cm]{flowchart.pdf}
+    \sffamily
+%    \includegraphics[width=11.5cm]{flowchart.pdf}
+\definecolor{mycolor}{RGB}{00,76,151}
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[very thick]
+        \def\mydist{1.5cm} 
+        \tikzstyle{box}=[rectangle,draw,text=white,fill=mycolor, anchor=north, text width=5cm];
+        \tikzstyle{theedge}=[-latex, rectangle,draw=orange!80!black];
+        
+        % Start
+        
+        \node (start) [box, anchor=north, text width=19cm] at (0,0) {You consider writing your thesis at the Artificial Intelligence Group (AIG)};
+        
+        % Layer 1
+        \node (l1l) [box] at ([xshift=-7cm,yshift=-\mydist]start.south) {Choose an open thesis topic from the AIG homepage};
+        
+        \node (l1) [box] at ([xshift=0cm,yshift=-\mydist]start.south) {Get in contact with the respective AIG member};
+        
+        \node (l1r) [box] at ([xshift=7cm,yshift=-\mydist]start.south) {See which AIG member best fits the topic};
+        
+        \draw (l1l.north |- start.south) edge [theedge] node [right] {you don’t have a topic idea} (l1l);
+        \draw (l1r.north |- start.south) edge [theedge] node [left] {you have a topic idea} (l1r);
+        \draw (l1l) edge [theedge] (l1);
+        \draw (l1r) edge [theedge] (l1);
+        
+        % Layer 2
+        \node (l2) [box] at ([yshift=-\mydist]l1.south) {Write and improve your
+            thesis expose};
+        \draw (l1.south) edge [theedge] (l2.north);
+        
+        % Layer 3
+        \node (l3) [box] at ([yshift=-\mydist]l2.south) {Discuss your expose with the official supervisor};
+        \draw (l2.south) edge [theedge] (l3.north);
+        
+        % Layer 4
+        \node (l4l) [box] at ([xshift=-7cm,yshift=-\mydist]l3.south) {Present your  thesis expose in the Oberseminar in a {15-minute} talk (English)};
+        
+        \node (l4r) [box] at ([xshift=7cm,yshift=-\mydist]l3.south) {Formally register your thesis at the examination office};
+        
+        \node (l4c) at ([yshift=-1cm]l3.south) {do both parallelly};
+        
+        \coordinate (l4ac) at ([yshift=0]l4c.north);
+        \coordinate (l4) at(l4l.east -| l3.south);
+        
+        \draw (l3.south) edge[theedge,-] (l4ac);
+        \draw (l4ac) edge[theedge,-] (l4l.north |- l4ac);
+        \draw (l4ac) edge[theedge,-] (l4r.north |- l4ac);
+        \draw (l4l.north |- l4ac) edge [theedge] (l4l);
+        \draw (l4r.north |- l4ac) edge [theedge] (l4r);
+        \draw (l4l) edge [theedge,-] (l4);
+        \draw (l4r.west |- l4) edge [theedge,-] (l4);
+        
+        % Layer 5
+        \node (l5) [box] at ([yshift=-1.25*\mydist]l4.south) {Work on your thesis,
+            attend the Oberseminar, stay in contact with your supervisor};
+        \draw (l4.south) edge [theedge] (l5.north);
+        
+        % Layer 6
+        \node (l6) [box] at ([yshift=-\mydist]l5.south) {Finalize your thesis;\newline limited contact with your supervisor};
+        \draw (l5.south) edge [theedge] node [right, text width=5cm] {one month to\newline submission deadline} (l6.north);
+        
+        % Layer 5
+        \node (l7) [box] at ([yshift=-1*\mydist]l6.south) {Submit your thesis online};
+        \draw (l6.south) edge [theedge] (l7.north);
+        
+        % Layer 5
+        \node (l8) [box] at ([yshift=-1*\mydist]l7.south) {Present your  thesis expose in the Oberseminar in a {30-minute} talk};
+        \draw (l7.south) edge [theedge] (l8.north);
+        
+        % Layer 5
+        \node (l9) [box] at ([yshift=-1*\mydist]l8.south) {Waiting for your thesis evaluation};
+        \draw (l8.south) edge [theedge] (l9.north);
+\end{tikzpicture}}
     \caption{Course of actions when writing a thesis at the Artificial Intelligence Group.}\label{fig:flow}
 \end{figure}
 %
@@ -399,7 +470,8 @@ When preparing your talk and during your presentation please keep in mind the fo
 %
 A thesis has the same requirements as any other scientific publication. One of the
 best guidelines for writing scientific publications is given by Simon Peyton Jones \cite{Jones2016}. Everything that is said there also applies to technical
-reports and theses. Besides that you should also take into account the following recommendations.
+reports and theses. 
+Besides that you should also take into account the following recommendations.
 
 
 %
@@ -454,7 +526,7 @@ reports and theses. Besides that you should also take into account the following
 You can write your thesis in German or English in the \emph{Artificial Intelligence Group}.
 %We encourage you to write your thesis in English. 
 %Writing your thesis in English is especially considerable for master theses (but also for bachelor's theses). 
-Please  like to write you thesis in English.
+Before you start, please discuss the language in which you want to write your thesis with your supervisor. The expose should be written in the same language as you write your thesis.
 Whether you write your thesis in German or English, the introductory talk on your thesis in the Obserseminar has to be in English and your final talk in the Obserseminar should be in English. See also the corresponding section above.
 
 Be aware that English is the scientific language of computer science. Consequently, the relevant literature you will read for your thesis is written in English, and the terminology of the research area is only available in English. In addition, some of your professional contacts in the future will likely be in English. For this reason, we would like to encourage you, especially if you are enrolled in a Master's program, to consider writing your thesis in English.
@@ -486,8 +558,8 @@ You might have multiple sections for preliminaries, the main body, etc. Even som
 In the following, we consider the elements of the outline in more detail.
 \begin{itemize}
     \item[]\textbf{Title page and abstract.} The thesis template defines your title page. However, a title page generally contains at least the title of your work and your name (and affiliation). 
-    The title should be chosen very well to attract the right audience and in a way that it explains what the work contains.\newline
-    For you thesis you have to provide an abstract in 
+    The title should be chosen very well to attract the right audience and in a way that it explains what the work contains.
+    Furthermore, for your thesis, you have to provide an abstract which summarizes the content of your thesis.
     
     \smallskip
     \item[]\textbf{Table of contents.}
@@ -627,7 +699,9 @@ We consider some general adivce on academic writing.
     explanation. You always have to describe what you are talking about and all things that are important
     for your report have to be explained (also with examples).
     \item Repetitions in the sense of explaining again are appreciated. It helps the reader to understand your text without browsing your text.
-    \item Avoid rhetorical questions and do not include (silly) jokes in your text. As the computer science community is international, there is very likely someone who does not get it.    
+    \item Avoid rhetorical questions and do not include (silly) jokes in your text. As the computer science community is international, there is very likely someone who does not get it.   
+    
+    \item Each figure has to be referenced as least once in the text. It is mandatory for figures to have a caption that explains what the figure contains and how to read the content. This all applies also to tables. 
 \end{itemize}
 
 \smallskip
