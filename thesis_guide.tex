@@ -30,7 +30,7 @@
 \usepackage{hologo}
 
 \usepackage[unicode,pdfmenubar,linktoc=all,hidelinks,bookmarks, pdftex,
-pdfauthor={},
+pdfauthor={Prof. Dr. Matthias Thimm and Dr. Kai Sauerwald},
 pdftitle={Guidelines for Scientific Presentations and Papers},
 pdfsubject={},
 pdfkeywords={}]{hyperref}
@@ -84,12 +84,14 @@ pdfkeywords={}]{hyperref}
 \begin{center}
 	\thispagestyle{plain}
 	\LARGE{\thetitle}\\[1em]    
-    \Large{--- \textsc{Seminars, Research Labs, Bachelor and Master Theses} ---}\\[1em]
+    \Large{--- \textsc{Seminars, Research Labs, Bachelor and Master Theses} ---}\\[1.5em]
     \includegraphics[width=6cm]{logo_hagen.pdf} \hspace{1cm} \includegraphics[width=3cm]{logo_aig_transparent_bg.png}\\[1em]    
     \Large{\theauthor}
 %
 \end{center}		
-	
+\begin{tikzpicture}[remember picture,overlay]
+    \node [anchor=south east] at ([xshift=-1em, yshift=1em]current page.south east) {\tiny \emph{Artificial Intelligence Group}, FernUniversität in Hagen, \today};
+\end{tikzpicture}
 %
 %
 %
@@ -753,7 +755,7 @@ When preparing your talk and during your presentation please keep in mind the fo
 \end{itemize} 
 
 \section{Bachelor and Master Theses}
-If you are interested in writing a thesis with the \emph{Artificial Intelligence Group}, please have a look on the AIG webpage\footnote{\url{https://www.fernuni-hagen.de/aig/lehre/abschlussarbeiten/index.shtml}}. Note that a necessary requirement for writing a thesis with the \emph{Artificial Intelligence Group} is that you have participated and successfully finished at least one the our courses\footnote{\url{https://www.fernuni-hagen.de/aig/lehre/lehrveranstaltungen/index.shtml}}.
+If you are interested in writing a thesis with the \emph{Artificial Intelligence Group}, please have a look on the AIG webpage\footnote{\url{https://www.fernuni-hagen.de/aig/lehre/abschlussarbeiten/index.shtml}}. Note that a necessary requirement for writing a thesis with the \emph{Artificial Intelligence Group} is that you have participated and successfully finished at least one of our courses\footnote{\url{https://www.fernuni-hagen.de/aig/lehre/lehrveranstaltungen/index.shtml}}.
 
 In the following sections, we consider organisational aspects that apply to theses and some aspects of writing a thesis.
 
@@ -872,7 +874,7 @@ It is mandatory that you write your thesis using this \LaTeX-template.
 
 \noindent\textbf{Talks in the Oberseminar.}
 When you are writing a thesis at the \emph{Artificial Intelligence Group} it is mandatory to give talks of your thesis topic and your results.
-These talks will be presented in the \emph{Oberseminar} of the Artificial Intelligence Group. We summarise the remarks on talks for your thesis:
+These talks will be presented in the \emph{Oberseminar} of the \emph{Artificial Intelligence Group}. We summarise the remarks on talks for your thesis:
 \begin{itemize}
     
     \item It is recommended that you give an introductory talk and required that you give a talk after finishing your thesis.
