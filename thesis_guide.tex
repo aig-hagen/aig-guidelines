@@ -103,7 +103,7 @@ pdfkeywords={}]{hyperref}
 	
 	
 	\section{Introduction}    
-   Seminar papers, research lab reports, and theses are centred on how to present your insights and work in a scientifically adequate way. 
+   Seminar papers, research lab reports, and theses are centred on how to present your insights and work in a scientifically adequate manner. 
    While there are many types of scientific presentations, the two forms of presentations you will encounter are the textual presentation (the seminar paper or thesis itself) and the talks about your text. Preparing these presentations requires respecting regulations and finding a good outline, shaping a story, layout your text, considering page limits, and many other things such as fonts, grammar and orthography, dealing with literature, etc.
 
 This document is a collection of guidelines to help you in preparing and writing a scientific document at the \emph{Artificial Intelligence Group} at the FernUniversität in Hagen; it contains organisational aspects, definitions of some formal stylistic aspects, and specifics on writing. 
@@ -518,7 +518,13 @@ The document system \LaTeX\ supports you in writing good documents.
     \item Use the \texttt{\textbackslash label\{...\}} and \texttt{\textbackslash ref\{...\}} features from \LaTeX\ whenever possible. Instead of writing \enquote{the algorithm described in Section 3 has linear runtime}, label your algorithms and write \enquote{Algorithm 3 has linear runtime}.
     \item Only include high-quality raster graphics in your document or, even better, only use vector graphics. The best results are obtained by drawing figures directly in \LaTeX, e.\,g., PGF/TikZ is great for preparing figures.
 \end{itemize}
-
+\smallskip
+\noindent
+\textbf{Further recommendations.}
+Please also consider the following recommendations:
+\begin{itemize}
+\item Do not include concrete programming code in your document. Algorithms are better explained using pseudo code and (detailed) examples. If an implementation is part of the contribution of your document, make the code available online (e.\,g., in a dedicated GitHub repository) and link to it from the document.
+\end{itemize}
 
 
 \subsection{Citing and References}
@@ -752,6 +758,7 @@ When preparing your talk and during your presentation please keep in mind the fo
     
     \item Add slide numbers to your slides. This makes it easier for the audience to refer to a specific slide later
     in the discussion phase.
+    \item Do not add programming code to your presentation. If you are presenting an algorithm, simplified pseudo code and examples are sufficient.
 \end{itemize} 
 
 \section{Bachelor and Master Theses}
@@ -883,7 +890,7 @@ These talks will be presented in the \emph{Oberseminar} of the \emph{Artificial 
         \item The talk on your finished thesis is \textbf{30 minutes} long. This talk should give the audience an overview on the context, what is the research question, what has been achieved and how you achieved this.
     \end{itemize}
     
-    \item Contact your supervisor to schedule your Oberseminar talks.
+    \item Contact our secretary's office to schedule your Oberseminar talks.
     
     \item Your supervisor will include you to the weekly \emph{Oberseminar}. We do not want to oblige you to join the Oberseminar, however, we strongly recommend to you to join the \emph{Oberseminar}, whenever it is possible for you.
     
@@ -921,10 +928,18 @@ There are many types of contributions your thesis might contain and in the follo
 Being aware of your own contributions and letting the reader know about them is an aspect of academic writing.
 We encourage you to highlight your contributions in the text, and also in the abstract, the introduction or the summary of your thesis.
 
-
-%In the following we give some advice on preparing and presenting a talk.
-
-
+\subsection{Evaluation criteria}
+The evaluation criteria of both bachelor and master theses are first and foremost presentation quality, formal accuracy, and scientific rigor. Since a thesis is a scientific publication, it is expected that it also provides a scientific contribution. However, since results of a thesis are not easily predictable, even a negative result (such that a particular formal approach does not work) may be a plausible outcome for a thesis, if it is presented in a scientifically objective manner. More concretely, a thesis will be evaluated using the following \emph{seven} assessment criteria:
+\begin{enumerate}
+	\item \textbf{Knowledge and skills}: has previous research been understood and explained in a good manner? Were mathematical and other tools used in a professional way?
+	\item \textbf{Language and spelling}: is the language scientifically accurate and appropriate? Is the text well-written and without grammatical errors?
+	\item \textbf{Structure and form}: is the thesis well-structured and easy to follow? Is the typesetting professional and the story-line clear?
+	\item \textbf{Scientific context}: is the work correctly situated in the scientific context and are related works cited properly? Is the bibliography complete and well-organised?
+	\item \textbf{Scientific methodology}: are formal results proven in a mathematically correct manner? Are experiments described in detail and results discussed objectively?
+	\item \textbf{Quality of results}: did the expected results match the promised work from the thesis proposal? Do the results constitute an interesting scientific publication?
+	\item \textbf{Oral presentation}: has the thesis been well-presented in the oral examination? Could the candidate answer questions in a satisfactory manner?
+\end{enumerate}
+The assessment criteria are identical for bachelor and master theses. However, a master thesis is expected to provide a deeper analysis, a more thorough discussion of the thesis topic, and, in particular, some measurable scientific contribution. A good bachelor thesis, on the other hand, can also ``just'' be about implementation and evaluation of already existing scientific contributions.
 
 \section{Seminars and Research Labs}
 In the seminars of the \emph{Artificial Intelligence Group}, you will get a research topic on which you will write a seminar paper and give a talk on. Research labs additionally include some form of practical aspect and group work.
