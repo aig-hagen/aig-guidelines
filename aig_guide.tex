@@ -1,5 +1,5 @@
 %
-\documentclass[paper=A4,pagesize,toc=bibliography,egregdoesnotlikesansseriftitles]{scrartcl}
+\documentclass[paper=A4,pagesize,toc=bibliography,sfdefaults=false]{scrartcl}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{geometry}
@@ -164,10 +164,10 @@ In case it gets too difficult, we recommend you seek guidance and/or help from y
 We are interested in supporting you as best we can. But it is up to you to demand feedback and help.
 Feedback is given via e-mail or individual meetings, e.\,g., by a video call.
 Typically, you can discuss conceptual problems and excerpts of your text with your supervisor.
-Before contacting your supervisor, prepare the contact by writing down your questions and open problems.
+Before contacting your supervisor, prepare yourself by writing down your questions and open problems.
 Note that the comments by your supervisor are often meant as a suggestion or constructive criticism.
-It is up to the student to make the best of the criticism received, and we expect that the student can generalise criticism and apply it to the whole text.
-This means, in particular, that the student should reflect, without being told to, if the received suggestions and criticism apply to other parts of the paper.
+It is up to the student to make the best of the criticism received, and we expect that the student can generalise criticism and apply it to the whole text. 
+This means, in particular, that the student should reflect, without being told to, if the received suggestions and criticism apply to other parts of the paper. Also note that it is not the responsibility of your supervisor to proof-read your document. Even if your supervisor tells you that your document looks good, it may happen that the document still contains issues that are only detected in the final assessment. 
 %
 %
 %
@@ -941,6 +941,8 @@ The evaluation criteria of both bachelor and master theses are first and foremos
 \end{enumerate}
 The assessment criteria are identical for bachelor and master theses. However, a master thesis is expected to provide a deeper analysis, a more thorough discussion of the thesis topic, and, in particular, some measurable scientific contribution. A good bachelor thesis, on the other hand, can also ``just'' be about implementation and evaluation of already existing scientific contributions.
 
+For evaluating bachelor and master theses we are using the evaluation sheet given in Appendix~\ref{app:eval} (in German). This sheet contains detailed information on the concrete evaluation criteria.
+
 \section{Seminars and Research Labs}
 In the seminars of the \emph{Artificial Intelligence Group}, you will get a research topic on which you will write a seminar paper and give a talk on. Research labs additionally include some form of practical aspect and group work.
 %
@@ -996,7 +998,9 @@ For evaluating presentations and papers we are using the evaluation sheets given
 \newpage 
     
 \appendix
-\section{Evaluation sheets for presentations and papers}\label{app:eval}
+\vfill
+\section{Evaluation sheets}\label{app:eval}
+\includepdf[pages=-]{review_thesis.pdf}
 \includepdf{kurzgutachten_praesentation.pdf}
 \includepdf{kurzgutachten_ausarbeitung.pdf}
 \end{document}
