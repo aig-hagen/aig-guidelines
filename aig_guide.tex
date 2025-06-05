@@ -85,7 +85,7 @@ pdfkeywords={}]{hyperref}
 	\thispagestyle{plain}
 	\LARGE{\thetitle}\\[1em]    
     \Large{--- \textsc{Seminars, Research Labs, Bachelor and Master Theses} ---}\\[1.5em]
-    \includegraphics[width=6cm]{logo_hagen.pdf} \hspace{1cm} \includegraphics[width=3cm]{logo_aig_transparent_bg.png}\\[1em]    
+    \includegraphics[width=6cm]{logo_hagen.pdf} \hspace{1cm} \includegraphics[width=3cm]{logoaig2025_transparent.png}\\[1em]    
     \Large{\theauthor}
 %
 \end{center}		
@@ -486,7 +486,7 @@ Please consider some remarks on mathematical writing:
     For instance, in the sentence \enquote{in the following, we present the deduction theorem of first-order logic} we refers only to the authors.
 %    This is only appropriate if there multiple authors, which is not the case for your thesis.
     The usage of \enquote{I} is very uncommon in computer science and we recommend not to use \enquote{I} in scientific texts. 
-    \item Do not intermingle the meta-language with the language of formulas. For instance, do not write \enquote{$\forall A$  with \( C=A\cap B \), there \( \exists x \) such that \( x\in C \).} and write instead \enquote{forall sets \( A \) with \( C=A\cap B \), there exists some \( x \) such that \( x\in C \)}.
+    \item Do not intermingle the meta-language with the language of formulas. For instance, do not write \enquote{$\forall A$  with \( C=A\cap B \), there \( \exists x \) such that \( x\in C \).} and write instead \enquote{for all sets \( A \) with \( C=A\cap B \), there exists some \( x \) such that \( x\in C \)}.
     \item Avoid formulas at the start of a sentence.
     
     \item Avoid consecutive formulas. For instance, instead of writing \enquote{We obtain that  for \( A \) \( x\in A \) holds}, rather write \enquote{We obtain that \( x\in A \) holds for \( A \)}.
@@ -542,7 +542,7 @@ Because of that, we recommend avoiding writing something like \enquote{In \cite{
 In computer science, it is also common to present well-known facts together with the citation reference, without naming the author(s), e.\,g., \enquote{\textsc{Sat} is an \textsf{NP}-complete problem [13].}
 Here are two example sentences with citations:
 \begin{quote}
-    \textit{We will now consider a basic result from type theory which has many applications in computer science [12,48]. The following theorem was first proven by Church [8] and contains severeal insights given at first by Turing [27].}
+    \textit{We will now consider a basic result from type theory which has many applications in computer science [12,48]. The following theorem was first proven by Church [8] and contains several insights given at first by Turing [27].}
 \end{quote}	
 The content of the bibliography is determined by the type of work cited, and \hologo{BibTeX} usually takes care of these aspects --- however, we advise you to read an online guide on that topic.
 The following lists two exemplary bibliography entries of journal articles:
@@ -731,7 +731,7 @@ When preparing your talk and during your presentation please keep in mind the fo
     Sometimes it is necessary to add mathematical definitions and notation in order to explain some needed
     technicalities, but you should be careful with that.
     
-    \item For each proper\footnote{By that, we mean slides that are not organisational, e.g., title slide, table of contents, etc} slide you should allocate about 2--5 minutes. If you are too fast, the audience will not have enough time to understand the topic of the slide. If you are slower, then you might bore the audience with your too-detailed explanations.
+    \item For each proper\footnote{By that, we mean slides that are not organisational, e.g., title slide, table of contents, etc.} slide you should allocate about 2--5 minutes. If you are too fast, the audience will not have enough time to understand the topic of the slide. If you are slower, then you might bore the audience with your too-detailed explanations.
     
     \item Practice your talk at least twice and adjust the content depending on your time limitations. If you
     have been allocated a 30-minute talk but are still not finished at 40 minutes, you only show that you
@@ -769,78 +769,9 @@ In the following sections, we consider organisational aspects that apply to thes
 \subsection{Typical Procedure}\label{sec:thesis_procedure}
 \begin{figure}[th!]
     \centering
-    %    \sffamily
-    %    \includegraphics[width=11.5cm]{flowchart.pdf}
-    \definecolor{mycolor}{RGB}{00,76,151}
-    \resizebox{\textwidth}{!}{\begin{tikzpicture}[very thick]
-            \def\mydist{1.5cm} 
-            \tikzstyle{box}=[rectangle,draw,text=white,fill=mycolor, anchor=north, text width=5cm];
-            \tikzstyle{theedge}=[-latex, rectangle,draw=orange!80!black];
-            
-            % Start
-            
-            \node (start) [box, anchor=north, text width=19cm] at (0,0) {You consider writing your thesis at the Artificial Intelligence Group (AIG)};
-            
-            % Layer 1
-            \node (l1l) [box] at ([xshift=-7cm,yshift=-\mydist]start.south) {Choose an open thesis topic from the AIG homepage};
-            
-            \node (l1) [box] at ([xshift=0cm,yshift=-\mydist]start.south) {Get in contact with the respective AIG member};
-            
-            \node (l1r) [box] at ([xshift=7cm,yshift=-\mydist]start.south) {See which AIG member best fits the topic};
-            
-            \draw (l1l.north |- start.south) edge [theedge] node [right] {you don’t have a topic idea} (l1l);
-            \draw (l1r.north |- start.south) edge [theedge] node [left] {you have a topic idea} (l1r);
-            \draw (l1l) edge [theedge] (l1);
-            \draw (l1r) edge [theedge] (l1);
-            
-            % Layer 2
-            \node (l2) [box] at ([yshift=-\mydist]l1.south) {Write and improve your
-                thesis proposal};
-            \draw (l1.south) edge [theedge] (l2.north);
-            
-            % Layer 3
-            \node (l3) [box] at ([yshift=-\mydist]l2.south) {Discuss your proposal with the official supervisor};
-            \draw (l2.south) edge [theedge] (l3.north);
-            
-            % Layer 4
-            \node (l4l) [box] at ([xshift=-7cm,yshift=-\mydist]l3.south) {Present your  thesis proposal in the Oberseminar in a {15-minute} talk (English)};
-            
-            \node (l4r) [box] at ([xshift=7cm,yshift=-\mydist]l3.south) {Formally register your thesis at the examination office};
-            
-            \node (l4c) at ([yshift=-1cm]l3.south) {};
-            
-            \coordinate (l4ac) at ([yshift=0]l4c.north);
-            \coordinate (l4) at(l4l.east -| l3.south);
-            
-            \draw (l3.south) edge[theedge,-] (l4ac);
-            \draw (l4ac) edge[theedge,-] (l4l.north |- l4ac);
-            \draw (l4ac) edge[theedge,-] (l4r.north |- l4ac);
-            \draw (l4l.north |- l4ac) edge [theedge] (l4l);
-            \draw (l4r.north |- l4ac) edge [theedge] (l4r);
-            \draw (l4l) edge [theedge,-] (l4);
-            \draw (l4r.west |- l4) edge [theedge,-] (l4);
-            
-            % Layer 5
-            \node (l5) [box] at ([yshift=-1.25*\mydist]l4.south) {Work on your thesis,
-                attend the Oberseminar, stay in contact with your supervisor};
-            \draw (l4.south) edge [theedge] (l5.north);
-            
-            % Layer 6
-            \node (l6) [box] at ([yshift=-\mydist]l5.south) {Finalize your thesis; limited contact with your supervisor};
-            \draw (l5.south) edge [theedge] node [right, text width=5cm] {one month to\newline submission deadline} (l6.north);
-            
-            % Layer 5
-            \node (l7) [box] at ([yshift=-1*\mydist]l6.south) {Submit your thesis online};
-            \draw (l6.south) edge [theedge] (l7.north);
-            
-            % Layer 5
-            \node (l8) [box] at ([yshift=-1*\mydist]l7.south) {Present your thesis in the Oberseminar in a {30-minute} talk};
-            \draw (l7.south) edge [theedge] (l8.north);
-            
-            % Layer 5
-            \node (l9) [box] at ([yshift=-1*\mydist]l8.south) {Waiting for your thesis evaluation};
-            \draw (l8.south) edge [theedge] (l9.north);
-    \end{tikzpicture}}
+    \sffamily
+    \includegraphics[width=15cm]{flowchart_english.pdf}
+    
     \caption{Course of action when writing a thesis at the Artificial Intelligence Group.}\label{fig:flow}
 \end{figure}
 %
@@ -857,7 +788,7 @@ Two reviewers will write reports and grade your thesis.
 
 \subsection{Directives for Writing a Thesis at the Artificial Intelligence Group}
 The writing of a thesis at the \emph{Artificial Intelligence Group} is regulated as follows.
-If not agreed otherwise, the proceedure is as decribed as in Section \ref{sec:thesis_procedure}. When communicating with your supervisor, please respect the remarks from Section~\ref{sec:feedback}.
+If not agreed otherwise, the procedure is as described as in Section \ref{sec:thesis_procedure}. When communicating with your supervisor, please respect the remarks from Section~\ref{sec:feedback}.
 Other aspects are listed in the following:
 
 
