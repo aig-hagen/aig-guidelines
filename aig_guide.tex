@@ -1,11 +1,8 @@
-%
 \documentclass[paper=A4,pagesize,toc=bibliography,sfdefaults=false]{scrartcl}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{geometry}
-%
-\geometry{a4paper, paperheight=303mm, paperwidth=216mm, top=28mm, inner=32mm, outer=28mm, bottom=28mm, headsep=10mm, footskip=10mm, marginparwidth=2cm, marginparsep=3mm} %
-%
+\geometry{a4paper, top=28mm, inner=30mm, outer=28mm, bottom=28mm, headsep=10mm, footskip=10mm}
 \usepackage[automark,headsepline]{scrlayer-scrpage}
 %\usepackage{mlmodern}
 %\usepackage{lmodern}
@@ -13,8 +10,6 @@
 \usepackage{charter}
 \usepackage{pdflscape}
 
-%
-%
 
 \usepackage{amsmath}
 \usepackage{calc}
@@ -30,7 +25,7 @@
 \usepackage{hologo}
 
 \usepackage[unicode,pdfmenubar,linktoc=all,hidelinks,bookmarks, pdftex,
-pdfauthor={Prof. Dr. Matthias Thimm and Dr. Kai Sauerwald},
+pdfauthor={Artificial Intelligence Group, FernUniversität in Hagen},
 pdftitle={Guidelines for Scientific Presentations and Papers},
 pdfsubject={},
 pdfkeywords={}]{hyperref}
@@ -47,62 +42,68 @@ pdfkeywords={}]{hyperref}
 \usetikzlibrary{shadows}\usetikzlibrary{calc}
 \usetikzlibrary{decorations,decorations.pathmorphing,decorations.pathreplacing}
 
-\usepackage{mdframed}
-\usepackage[ruled,vlined,linesnumbered,algosection, ngerman]{algorithm2e}
-\SetNlSty{textrm}{\normalsize}{:} %
 
 \usepackage[hang]{footmisc}   %
 \setlength{\footnotemargin}{0pt}
 
 \KOMAoption{parskip}{half-}
 
-%
-%
-\makeatletter
-\newcommand{\redefineLabel}[1]{%
-	\def\@currentlabel{#1}%
-	\phantomsection%
-}
-\makeatother
 
 
 \usepackage{titling}
 \title{\textsc{Guidelines for Scientific Presentations and Papers}}
-%\author{Dr. Kai Sauerwald}
 \author{}
 
-\NewDocumentCommand{\sauerwald}{g}{\begingroup \color{royalblue} #1\endgroup}
+% Text changed in the current version is shown in blue.
+\definecolor{changedcolor}{RGB}{0,0,230}
+\newcommand{\changed}[1]{{\color{changedcolor}#1}}
+\newenvironment{changedblock}{\color{changedcolor}}{}
+\newcommand{\guideversion}{Version 8, December 2026}
+
+% Colours and layout as in the AIG templates
+\definecolor{aigblue}{RGB}{0,76,151}
+\definecolor{aigyellow}{RGB}{210,149,81}
+\addtokomafont{disposition}{\color{aigblue}}
+\usepackage[most]{tcolorbox}
+% Box for binding rules: \begin{rules} ... \end{rules}
+\newtcolorbox{rules}{enhanced,breakable,colback=aigblue!6,colframe=aigblue,boxrule=0pt,
+  leftrule=2.5pt,arc=0pt,outer arc=0pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+  title={Rules},fonttitle=\bfseries\small,coltitle=aigblue,colbacktitle=aigblue!6,
+  titlerule=0pt,fontupper=\small,before skip=8pt,after skip=8pt}
+% Table of examples: \begin{examples} \badgood{avoid}{prefer} ... \end{examples}
+\newenvironment{examples}{\par\smallskip\noindent\small
+  \begin{tabular}{@{}p{0.47\linewidth}@{\hspace{0.06\linewidth}}p{0.47\linewidth}@{}}
+  \textbf{\color{aigyellow!80!black}Avoid} & \textbf{\color{aigblue}Prefer}\\[2pt]}
+  {\end{tabular}\par\smallskip}
+\newcommand{\badgood}[2]{$\times$~#1 & $\checkmark$~#2\\[3pt]}
 
 \begin{document}
-%
-	
-	%
-%
 
+\begin{titlepage}
+  \noindent\includegraphics[height=1.1cm]{logo_hagen.pdf}\hfill
+  \includegraphics[height=1.2cm]{logoaig2025_transparent.png}\par
+  \vspace{2mm}
+  \noindent{\footnotesize Faculty of Mathematics and Computer Science\hfill Artificial Intelligence Group}\par
+  \vspace{1mm}
+  \noindent\rule{\textwidth}{0.6pt}\par
+  \vspace*{4.5cm}
+  {\raggedright
+   {\Huge\bfseries\color{aigblue} Guidelines for Scientific\\[0.2em] Presentations and Papers\par}
+   \vspace{1.2em}
+   {\Large Seminars, Research Labs, Bachelor and Master Theses\par}
+   \vspace{1.2em}
+   {\color{aigyellow}\rule{0.35\textwidth}{1.5pt}\par}
+   \vspace{1.2em}
+   {\large \guideversion\par}}
+  \vfill
+  \noindent\rule{\textwidth}{0.4pt}\par\vspace{2mm}
+  \noindent{\small Artificial Intelligence Group (Lehrstuhl für Künstliche Intelligenz), FernUniversität in Hagen}\par
+\end{titlepage}
 
-%
-\begin{center}
-	\thispagestyle{plain}
-	\LARGE{\thetitle}\\[1em]    
-    \Large{--- \textsc{Seminars, Research Labs, Bachelor and Master Theses} ---}\\[1.5em]
-    \includegraphics[width=6cm]{logo_hagen.pdf} \hspace{1cm} \includegraphics[width=3cm]{logoaig2025_transparent.png}\\[1em]    
-    \Large{\theauthor}
-%
-\end{center}		
-\begin{tikzpicture}[remember picture,overlay]
-    \node [anchor=south east] at ([xshift=-1em, yshift=1em]current page.south east) {\tiny \emph{Artificial Intelligence Group}, FernUniversität in Hagen, \today};
-\end{tikzpicture}
-%
-%
-%
+\tableofcontents
+\clearpage
 
-%
-%
-%
-%
-	
-	
-	\section{Introduction}    
+\section{Introduction}    
    Seminar papers, research lab reports, and theses are centred on how to present your insights and work in a scientifically adequate manner. 
    While there are many types of scientific presentations, the two forms of presentations you will encounter are the textual presentation (the seminar paper or thesis itself) and the talks about your text. Preparing these presentations requires respecting regulations and finding a good outline, shaping a story, layout your text, considering page limits, and many other things such as fonts, grammar and orthography, dealing with literature, etc.
 
@@ -114,32 +115,21 @@ It is up to the student to adopt the guidelines as they seem to fit, but they sh
 After you have prepared your presentation or written your paper, have another look at this document and those guides and cross-check whether you have followed the recommendations.
 
 
-The first part of this document is concerned with recommendations and organisational aspects that apply to seminar papers, research lab reports, bachelor and master theses.
-Specific aspects on theses and specific aspects on seminar papers/research lab reports are discussed at the end of the document.
-%In Section \ref{sec:genremarks},
+Part~\ref{part:organisation} describes the organisation of theses, seminars, and research labs at the \emph{Artificial Intelligence Group}. Part~\ref{part:writing} gives advice on writing and presenting that applies to all of them. Binding rules are highlighted in boxes like the following; everything else is a recommendation.
+\begin{rules}
+Rules in these boxes apply to all students of the \emph{Artificial Intelligence Group}.
+\end{rules}
+Depending on your situation, start with the following sections:
+\begin{itemize}
+  \item \textbf{Seminar or research lab:} Sections~\ref{sec:genremarks} and~\ref{sec:seminars}, then Part~\ref{part:writing}.
+  \item \textbf{Bachelor or master thesis:} Section~\ref{sec:genremarks} and Section~\ref{sec:theses}, starting with the typical procedure in Section~\ref{sec:thesis_procedure}, then Part~\ref{part:writing}.
+  \item \textbf{Questions:} many common questions are answered in Section~\ref{sec:faq}.
+\end{itemize}
+The evaluation sheets used for grading are given in Appendix~\ref{app:eval}.
 
-%
-
-%
-%
-
-
-%
-%
-%
-%
-%
-%
-
-
-%
-%
-%
-
- 
+\part{Organisation}\label{part:organisation}
 
 \section{General Remarks}\label{sec:genremarks}
-%
 Before starting with anything, we advise you to consult your syllabus’s regulations (\textbf{\textit{Prüfungs\-ordnung}}). 
 The regulations tell you many important aspects, especially organisational ones. 
 
@@ -155,10 +145,6 @@ But, we like to tell you that you are not alone and not the first who encounters
 In case it gets too difficult, we recommend you seek guidance and/or help from your family, friends, colleagues or professionals.
 
 
-%
-%
-%
-%
 
 \subsection{Feedback from your Supervisor}\label{sec:feedback}
 We are interested in supporting you as best we can. But it is up to you to demand feedback and help.
@@ -168,12 +154,6 @@ Before contacting your supervisor, prepare yourself by writing down your questio
 Note that the comments by your supervisor are often meant as a suggestion or constructive criticism.
 It is up to the student to make the best of the criticism received, and we expect that the student can generalise criticism and apply it to the whole text. 
 This means, in particular, that the student should reflect, without being told to, if the received suggestions and criticism apply to other parts of the paper. Also note that it is not the responsibility of your supervisor to proof-read your document. Even if your supervisor tells you that your document looks good, it may happen that the document still contains issues that are only detected in the final assessment. 
-%
-%
-%
-%
-%
-%
 
 
 We advise you to use the opportunity to request feedback for your preliminary texts or presentation slides.
@@ -193,156 +173,262 @@ Meet the deadlines! If your advisor asks you to submit preliminary or final vers
 Ignoring this deadline and submitting your presentation or paper later without notice is unprofessional. It is usually not a problem to ask for an extension, but you should always ask before the actual submission
 deadline.
 
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
 
 \subsection{Good Research Practice}
 In general, you always have to follow the code of conduct for good research practice\footnote{\url{https://doi.org/10.5281/zenodo.6472827}}.
 In particular, you should make clear what are your own contributions and what is the work of others (see also the remarks on how to refer to work of others below).
 This applies to the verbatim use of texts, but also applies to minor modifications of texts and the usage of ideas.
-Plagiarism\footnote{About plagiarism: \url{http://plagiat.htw-berlin.de}} will lead to an automatic failure and can lead to further drastic consequences, such as expulsion from the university. 
+Plagiarism will lead to an automatic failure and can lead to further drastic consequences, such as expulsion from the university. 
 See the five simple rules to avoid unintentional
 plagiarism~\cite{OSE2013}.
 
 \subsection{Generative AI}
-You may use generative AI tools (such as ones based on large language models) to support your scientific work, in particular for literature search, summarisation, code generation, or drafting text passages. However, you must use these tools responsibly and with critical awareness. You are fully accountable for the scientific quality, correctness, and originality of your work, regardless of how much you rely on generative AI. Always carefully check any results, code, or text generated by AI for accuracy, completeness, and compliance with academic standards. Generative AI should not replace your own scientific thinking, critical analysis, or original contributions. Remember that plagiarism rules and the code of conduct for good research practice apply equally to AI-generated content; uncritical adoption or copying of AI outputs without proper verification may constitute academic misconduct.
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
+You may use generative AI tools (such as ones based on large language models) to support your scientific work, in particular for literature search, summarisation, code generation, or drafting text passages. However, you must use these tools responsibly and with critical awareness. You are fully accountable for the scientific quality, correctness, and originality of your work, regardless of how much you rely on generative AI. Always carefully check any results, code, or text generated by AI for accuracy, completeness, and compliance with academic standards. Generative AI should not replace your own scientific thinking, critical analysis, or original contributions. Remember that plagiarism rules and the code of conduct for good research practice apply equally to AI-generated content; uncritical adoption or copying of AI outputs without proper verification may constitute academic misconduct. With the statement you sign for your seminar paper, research lab report or thesis (see below), you confirm that you have used such tools responsibly and in accordance with these guidelines.
 
- %
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
+\subsection{Statement, Publication and Openness}\label{sec:statement}
+Every seminar paper, research lab report and thesis contains a signed statement (\textit{Erklärung}), which is generated by the \LaTeX-template. With it, you confirm that you have written the work independently, that you have marked all sources, that you have used generative AI responsibly and take full responsibility for the content, and that the work has not been submitted elsewhere before.
 
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
+Research at the \emph{Artificial Intelligence Group} is open. For bachelor and master theses, this means in particular:
+\begin{itemize}
+  \item The thesis is published on the webpage of the \emph{Artificial Intelligence Group}; the statement contains your consent to this publication.
+  \item Software developed for the thesis and research data collected for it are made openly available (e.\,g., in a public GitHub repository), and the thesis contains a link to them. This is also checked in the evaluation of the thesis.
+  \item Embargo periods, non-disclosure agreements, or similar restrictions are not possible, also not for theses written in cooperation with a company (see Section~\ref{sec:external}).
+\end{itemize}
+For thesis proposals, you sign a separate statement at the end of the proposal (see Section~\ref{sec:proposal}).
+\begin{rules}
+Bachelor and master theses are published on the webpage of the \emph{Artificial Intelligence Group}. Software and research data of a thesis are made openly available and linked in the thesis. Embargo periods and non-disclosure agreements are not possible.
+\end{rules}
+
+\subsection{Software and Data}\label{sec:software}
+If you make software or data available, please make sure that others can actually use it:
+\begin{itemize}
+  \item Use a public repository (e.\,g., on GitHub) and refer in your text to the version that belongs to your work (e.\,g., a tag or release).
+  \item Add a short README that explains what the repository contains and how to install and run the software and how to reproduce your experiments.
+  \item Add a licence, e.\,g., an open source licence such as MIT or Apache~2.0 for software and CC~BY for data.
+  \item If you use data of others that you are not allowed to publish, describe precisely where and how it can be obtained.
+\end{itemize}
 
 
+
+
+
+
+
+\section{Bachelor and Master Theses}\label{sec:theses}
+In the following sections, we consider organisational aspects that apply to theses.
+
+\subsection{Topics and Prerequisites}
+If you are interested in writing a thesis with the \emph{Artificial Intelligence Group}, please have a look on the AIG webpage\footnote{\url{https://www.fernuni-hagen.de/aig/lehre/abschlussarbeiten/index.shtml}}, where current topics are advertised together with a contact person. If you are interested in one of these topics, please contact this person directly. Note that a necessary requirement for writing a thesis with the \emph{Artificial Intelligence Group} is that you have participated and successfully finished at least one of our courses\footnote{\url{https://www.fernuni-hagen.de/aig/lehre/lehrveranstaltungen/index.shtml}}, i.\,e., one of the modules \enquote{Maschinelles Lernen} (64401), \enquote{Formale Argumentation} (64402), or \enquote{Logik} (64403), or a seminar or research lab of the \emph{Artificial Intelligence Group}.
+Our capacities for supervising theses are limited and we cannot always offer a supervision, even if all requirements are met.
+
+\subsection{Own Topics and External Theses}\label{sec:external}
+Besides the advertised topics, you can also propose your own topic. This includes topics outside of the research areas of the \emph{Artificial Intelligence Group} as well as theses written in cooperation with a company or another external institution (external theses). Such a thesis has to meet three essential criteria:
+\begin{rules}
+\begin{enumerate}
+  \item The thesis has a clear scientific aspect.
+  \item The thesis, the software developed for it, and the data used are made freely available to the scientific public upon completion. In particular, embargo periods or non-disclosure agreements (e.\,g., of a company) are not possible.
+  \item The thesis is not situated in the defence industry or similar, and it has no military context.
+\end{enumerate}
+\end{rules}
+If your topic belongs to the research areas of the \emph{Artificial Intelligence Group}, please contact a member of the group working in this area. If the topic is outside of our research areas, a thesis is still possible, but the subject-specific supervision will be minimal: we can advise you on the structure of the thesis, the presentation of the content, the general plausibility of experimental approaches, etc., but not on, e.\,g., specific technical approaches or the choice of a suitable model for a task. The risk is that you follow an approach that is already known to be unsuitable without us being able to point this out. For external theses, the subject-specific supervision can also be carried out by the company. In this case, the \emph{Artificial Intelligence Group} mainly reviews the thesis. The evaluation criteria (Section~\ref{sec:evaluation}) are the same as for all other theses. In particular, missing important previous work may only become apparent during the evaluation. All other rules of this document, in particular the prerequisites above, apply as well.
+
+For topics outside of our research areas, please contact Prof.\ Dr.\ Matthias Thimm\footnote{\href{mailto:matthias.thimm@fernuni-hagen.de}{matthias.thimm@fernuni-hagen.de}} or Dr.\ Kai Sauerwald\footnote{\href{mailto:kai.sauerwald@fernuni-hagen.de}{kai.sauerwald@fernuni-hagen.de}} directly.
+
+\subsection{Typical Procedure}\label{sec:thesis_procedure}
+\begin{figure}[th!]
+    \centering
+    \sffamily
+    \includegraphics[width=15cm]{flowchart_english.pdf}
+    
+    \caption{Course of action when writing a thesis at the Artificial Intelligence Group.}\label{fig:flow}
+\end{figure}
+Figure~\ref{fig:flow} provides the typical process for writing a thesis at the \emph{Artificial Intelligence Group}.
+After you agree with your supervisor on a thesis topic, your supervisor will typically instruct you to prepare a thesis proposal document (see Section~\ref{sec:proposal}).
+After finishing the proposal document, an introduction talk is scheduled in the weekly seminar (called the \emph{Oberseminar}) of the \emph{Artificial Intelligence Group}. At the same time, you will officially request to register your thesis at the examination office (see Section~\ref{sec:registration}).
+Together with the permit for writing the thesis you obtain the official time limit determined for your thesis.
+You will present in the \emph{Oberseminar} what you are planning to do in your thesis.
+After that, you will work on your thesis. We recommend making an agreement with your supervisor on how to exchange information and how to obtain feedback.
+When the thesis is finalised, you submit your thesis via Moodle. When your thesis is submitted, you contact your supervisor and ask to schedule a presentation of your results in the \emph{Oberseminar}.
+Successfully presenting your thesis is the last component of the \enquote{thesis module}.
+Two reviewers will write reports and grade your thesis.
+
+\subsection{Thesis Proposal (Exposé)}\label{sec:proposal}
+The first step of a thesis is the thesis proposal (\textit{Exposé}). In the proposal, you make the task more concrete, describe your goals, and already work out the background of your topic. The template for proposals suggests the following structure: introduction, background, problem description, goals, approach, preliminary structure of the thesis, and timeline.
+\begin{itemize}
+  \item The proposal comprises 4--8 pages without references. Text on the background can later be reused in the thesis.
+  \item Several iterations of the proposal with your supervisor are normal.
+  \item The proposal is the agreement between you and your supervisor on what the thesis is going to achieve.
+  \item The proposal is written in the language of the thesis.
+  \item At the end of the proposal, you sign a statement in which you confirm the rules for your thesis as outlined in this document. Send the signed statement together with the final version of the proposal.
+\end{itemize}
+
+\subsection{Registration}\label{sec:registration}
+As soon as the proposal is final, you can start working on your thesis and register it officially. For the registration, fill in the form of the examination office\footnote{\url{https://www.fernuni-hagen.de/mi/studium/pdf/anlage_aa.pdf}} and send it to your supervisor by e-mail. You may also postpone the registration a bit in order to have more time for your thesis; the official time limit only starts with the registration.
+\begin{itemize}
+  \item If you require computing resources for your thesis, you can get access to the computing servers of the \emph{Artificial Intelligence Group}. Access is only granted from the date of the official registration. Please contact our technician Alexander Zock\footnote{\href{mailto:alexander.zock@fernuni-hagen.de}{alexander.zock@fernuni-hagen.de}} for account registration in time.
+  \item When your registration is imminent, you will be added to the mailing list of the \emph{Oberseminar}.
+\end{itemize}
+
+\subsection{Supervision and Communication}
+Please respect the remarks on feedback in Section~\ref{sec:feedback}. In addition, the following applies to theses:
+\begin{itemize}
+  \item Inform your supervisor regularly about the progress of your thesis.
+  \item If you have questions or want to discuss something, use the office hours of your supervisor or arrange an appointment at short notice. Please make use of these offers!
+  \item During the last month of the official working period, no further questions on the content of the thesis are answered; you finish the thesis on your own. Plan your working time accordingly.
+  \item Our capacities for supervision are limited. If we do not hear from you for a longer time, we cannot keep your supervision place, and the supervision may be ended.
+\end{itemize}
+\begin{rules}
+During the last month of the official working period, no questions on the content of the thesis are answered.
+\end{rules}
+
+\subsection{Language}\label{sec:language}
+You can write your thesis in German or English.
+In any case, the thesis proposal document should be written in the same language as you write your thesis.
+Whether you write your thesis in German or English, the introductory talk on your thesis in the \emph{Oberseminar} has to be in English and your final talk in the \emph{Oberseminar} should be in English. See also Section~\ref{sec:oberseminar}.
+
+Be aware that English is the scientific language of computer science. Consequently, the relevant literature you will read for your thesis is written in English, and the terminology of the research area is only available in English. In addition, some of your professional contacts in the future will likely be in English. For this reason, we would like to encourage you, especially if you are enrolled in a Master's program, to consider writing your thesis in English.
+
+\subsection{Template and Page Limit}
+We require that you write your thesis with \LaTeX.
+The \emph{Artificial Intelligence Group} provides a \LaTeX-template for bachelor and master theses, and for proposals:
+\begin{center}
+    \url{https://github.com/aig-hagen/aig-templates/tree/master/AIG_paper}
+\end{center}
+It is mandatory that you write your thesis proposal and your thesis using this \LaTeX-template. Theses are structured in chapters; the template also generates the title page and the statement.
+
+The main text of a bachelor's thesis comprises at most \textbf{40 pages}, that of a master's thesis at most \textbf{60 pages}, without front matter, lists, references, and appendix. The template counts the pages of the main text and shows a warning if the limit is exceeded. Compliance with the page limit is part of the evaluation. Note that this is a specific rule of the \emph{Artificial Intelligence Group} (the general regulations of the department are less strict). With this rule, we want to emphasise a concise presentation: generating long texts is easy, presenting the essential content concisely is not.
+\begin{rules}
+The thesis proposal and the thesis are written with the \LaTeX-template of the \emph{Artificial Intelligence Group}. The main text of a bachelor's thesis comprises at most 40 pages, that of a master's thesis at most 60 pages (without front matter, lists, references, and appendix).
+\end{rules}
+
+\subsection{Talks in the Oberseminar}\label{sec:oberseminar}
+When you are writing a thesis at the \emph{Artificial Intelligence Group} it is mandatory to give talks of your thesis topic and your results.
+These talks will be presented in the \emph{Oberseminar} of the \emph{Artificial Intelligence Group}. We summarise the remarks on talks for your thesis:
+\begin{itemize}
+    
+    \item It is recommended that you give an introductory talk and required that you give a talk after finishing your thesis.
+    \begin{itemize}
+        \item The introductory talk is \textbf{15 minutes} long. This talk should give the audience an overview on the context, what is the research question and what do you plan to do. The introductory talk must be given in English.
+        \item The talk on your finished thesis is \textbf{30 minutes} long. This talk should give the audience an overview on the context, what is the research question, what has been achieved and how you achieved this. It should take place at most four weeks after the submission. 
+    \end{itemize}
+    
+    \item The \emph{Oberseminar} usually takes place weekly on Wednesdays at 10:00 via Zoom.
+    \item Contact our secretary's office to schedule your Oberseminar talks.
+    
+    \item Your supervisor will include you to the weekly \emph{Oberseminar}. We do not want to oblige you to join the Oberseminar, however, we strongly recommend to you to join the \emph{Oberseminar}, whenever it is possible for you.
+    
+    \item We provide you with a \LaTeX-template for your presentations that shall be used:
+    \begin{center}
+        \url{https://github.com/aig-hagen/aig-templates/tree/master/AIG_beamer}
+    \end{center}
+\end{itemize}
+\begin{rules}
+The final talk (30 minutes) in the \emph{Oberseminar} is mandatory. The introductory talk (15 minutes) is recommended; if you give it, it is given in English.
+\end{rules}
+
+\subsection{Evaluation Criteria}\label{sec:evaluation}
+The evaluation criteria of both bachelor and master theses are first and foremost presentation quality, formal accuracy, and scientific rigor. Since a thesis is a scientific publication, it is expected that it also provides a scientific contribution. However, since results of a thesis are not easily predictable, even a negative result (such that a particular formal approach does not work) may be a plausible outcome for a thesis, if it is presented in a scientifically objective manner. More concretely, a thesis will be evaluated using the following \emph{three} assessment criteria:
+\begin{enumerate}
+	\item \textbf{Content}: Has previous research been understood and explained in a good manner? Is the work correctly situated in the scientific context and are related works cited properly? Did the expected results match the promised work from the thesis proposal? Do the results constitute an interesting scientific publication?
+	\item \textbf{Form}: Is the thesis well-structured and easy to follow? Were mathematical and other tools used in a professional way? Is the bibliography complete and well-organised? Are formal results proven in a mathematically correct manner? Are experiments described in detail and results discussed objectively?
+	\item \textbf{Presentation}: Is the language scientifically accurate and appropriate? Is the text well-written and without grammatical errors? Is the typesetting professional?	
+\end{enumerate}
+The assessment criteria are identical for bachelor and master theses. However, a master thesis is expected to provide a deeper analysis, a more thorough discussion of the thesis topic, and, in particular, some measurable scientific contribution. A good bachelor thesis, on the other hand, can also ``just'' be about implementation and evaluation of already existing scientific contributions.
+
+For evaluating bachelor and master theses we are using the evaluation sheet given in Appendix~\ref{app:eval} (in German). This sheet contains detailed information on the concrete evaluation criteria.
+In total, a thesis can achieve 100 points, distributed over the criteria of the three groups:
+\begin{itemize}
+  \item \textbf{Content} (43 points): subject-specific competence, scientific competence, quality of the results (in particular with respect to the goals stated in the proposal), introduction and motivation, literature;
+  \item \textbf{Form} (38 points): general structure, examples, formal correctness, bibliography, visualisations;
+  \item \textbf{Presentation} (19 points): language, typesetting, spelling, layout and length (including the page limit).
+\end{itemize}
+The points are converted into a grade as follows:
+\begin{center}
+\begin{tabular}{llllll}
+  0--49: 5.0 & 50--54: 4.0 & 55--59: 3.7 & 60--64: 3.3 & 65--69: 3.0 & 70--74: 2.7 \\
+  75--79: 2.3 & 80--84: 2.0 & 85--89: 1.7 & 90--94: 1.3 & 95--100: 1.0 &
+\end{tabular}
+\end{center}
+In addition, the reviewers check whether the software and research data of the thesis have been made openly available (see Section~\ref{sec:statement}). The final talk in the \emph{Oberseminar} is mandatory, but it does not affect the grade.
+
+\section{Seminars and Research Labs}\label{sec:seminars}
+In the seminars of the \emph{Artificial Intelligence Group}, you will get a research topic on which you will write a seminar paper and give a talk on. Research labs additionally include some form of practical aspect and group work.
+A seminar and a research lab typically consist of an initial meeting, a working phase, and the final presentation.
+
+\smallskip
+\noindent\textbf{Initial meeting.} This meeting will provide you with the most important dates and basic regulations of the seminar/research lab.  After this meeting, you will get your seminar/research lab topic. 
+
+\smallskip
+\noindent\textbf{Your paper.}
+During the working phase, you can ask the seminar/research lab organiser for feedback on your paper. Please make use of this opportunity to obtain feedback.
+
+We require that you write your papers with \LaTeX.
+The \emph{Artificial Intelligence Group} provides a \LaTeX-template for seminar papers and research lab reports:
+\begin{center}
+    \url{https://github.com/aig-hagen/aig-templates/tree/master/AIG_paper}
+\end{center}
+It is mandatory that you write your documents using these \LaTeX-templates. Due to the limited length of seminar papers and lab reports, these usually do not feature a table of contents.
+The page limit given in the initial meeting has to be respected, but it should also be used. If the limit is 12 pages and your paper has only 8 pages, it most likely lacks content.
+
+\smallskip
+\noindent\textbf{Presentations.}
+For passing the seminar/research lab, it is mandatory that you will give an oral presentation on your topic and that you visit all presentations of the other students participating in the seminar/research lab. 
+Usually, the presentations will be given only via Zoom.
+The initial meeting will provide you with dates when the presentations take place.
+The \emph{Artificial Intelligence Group} provides a \LaTeX-template for presentations that shall be used for presentations:
+\begin{center}
+    \url{https://github.com/aig-hagen/aig-templates/tree/master/AIG_beamer}
+\end{center}
+Besides attending, you are expected to take part in the discussions of the other presentations. Your contributions to these discussions are part of the evaluation of your presentation.
+\begin{rules}
+Seminar papers and research lab reports are written with the \LaTeX-template of the \emph{Artificial Intelligence Group} and respect the page limit of the course. For passing, you give a presentation on your topic and attend all presentations of the other participants.
+\end{rules}
+
+\smallskip
+\noindent\textbf{Evaluation criteria.} 
+The evaluation criteria of both seminars and research labs are first and foremost presentation quality, formal accuracy, and scientific rigor.
+
+For seminars, you will receive a separate grade for the presentation and the paper, the final grade is the \emph{average} of these two grades (rounded to the next valid better grade).
+
+For research labs, the whole student group is evaluated in terms of their overall performance, the quality of their final report, the quality of intermediate and final presentation, as well as aspects related to group organisation and software quality. The group can achieve up to 90 points for these criteria. In addition, the individual contribution of each student is evaluated with up to 10 points. The sum of both gives the individual grade of each student, using the same conversion of points into grades as for theses.
+
+For evaluating presentations and papers of seminars on the one hand and research lab groups and individual contributions in those on the other hand, we are using the evaluation sheets given in Appendix~\ref{app:eval} (in German). These sheets contain detailed information on the concrete evaluation criteria.
+	
+\section{Frequently Asked Questions}\label{sec:faq}
+\newcommand{\faq}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak}
+\faq{Can I write my thesis in German?}
+Yes, theses can be written in German or English (Section~\ref{sec:language}); we encourage you to write in English, especially in a master's program. The introductory talk in the \emph{Oberseminar} is given in English.
+
+\faq{Can I write my thesis in a company, e.\,g., at my employer?}
+Yes, if the thesis meets the criteria for external theses (Section~\ref{sec:external}). In particular, the thesis, the software and the data have to be published and non-disclosure agreements are not possible.
+
+\faq{I am interested in a topic that is not advertised. Whom do I contact?}
+If the topic belongs to our research areas, contact a member of the group working in this area; otherwise, see Section~\ref{sec:external}.
+
+
+\faq{Do I have to attend the \emph{Oberseminar}?}
+Attending the \emph{Oberseminar} regularly is not mandatory but strongly recommended. Your own final talk is mandatory.
+
+\faq{May I use generative AI tools such as chatbots?}
+Yes, responsibly and in accordance with Section~\ref{sec:genremarks}, you are fully responsible for the content of your work.
+
+\faq{My thesis is longer than the page limit. What can I do?}
+Shorten your text and focus on the essential content. Details that are not needed to follow the main text (e.\,g., long proofs or additional experiments) can be moved to the appendix.
+
+
+\part{Writing and Presenting}\label{part:writing}
 
 \section{Scientific Writing}
-%
 A seminar paper or a thesis has the same requirements as any other scientific publication. Simon Peyton Jones \cite{Jones2016} guideline for writing scientific publications is highly recommendable. Most of what is said there also applies to technical
 reports, seminar papers and theses. 
 Besides that you should also take into account the following recommendations.
 
 
-%
-%
-%
-%
-%
-    %
-    %
-    %
-    %
-    %
-    %
-    %
-    %
-    %
-    %
-%
-%
-    %
-    %
-    %
-        %
-        %
-        %
-        %
-        %
-        %
-    %
-    %
-    %
-        %
-        %
-    %
-%
-%
-    %
-    %
-    %
-%
-%
-    %
-    %
-    %
-    %
-    %
-    %
-    %
-%
 
 \subsection{Recommendations for the Structure of Scientific Documents}
 Your document should tell a story to the reader that motivates your topic and guides the reader through the text and makes it interesting for the reader\footnote{In Germany, there is the metaphor \glqq \textit{Roter Faden}\grqq}.
 The outline (and content) should be consistent and coherent.
-In the culture of scientific writing, it is established that you should have an introduction and an conclusion for your text.
+In the culture of scientific writing, it is established that you should have an introduction and a conclusion for your text.
 The following outline is shaped to meet these requirements, and we recommend to use an outline which is inspired by this:
 \begin{itemize}
     \item Title page and abstract
@@ -375,7 +461,6 @@ In the following, we consider the elements of the outline in more detail.
     
     A table of contents is required for longer documents such as bachelor and master theses, but should be omitted for shorter documents such as seminar papers and lab reports.   
     
-    %
     
 \smallskip
 \noindent\textbf{Introduction.} 
@@ -418,7 +503,7 @@ In the following, we consider the elements of the outline in more detail.
 
 
 \subsection{Writing, Language and Style}
-In this section, we give you general advices on writing.
+In this section, we give you general advice on writing.
 
 \smallskip
 \noindent
@@ -476,7 +561,7 @@ Please consider some general advice on academic writing:
     for your report have to be explained (also with examples).
     \item Repetitions in the sense of explaining again are appreciated. It helps the reader to understand your text without browsing your text.
     \item Avoid rhetorical questions and do not include (silly) jokes in your text. As the computer science community is international, there is very likely someone who does not get it.   
-    \item Each figure has to be referenced as least once in the text. It is mandatory for figures to have a caption that explains what the figure contains and how to read the content. This applies also to tables. 
+    \item Each figure has to be referenced at least once in the text. It is mandatory for figures to have a caption that explains what the figure contains and how to read the content. This applies also to tables. 
 \end{itemize}
 
 \smallskip
@@ -485,14 +570,14 @@ Please consider some general advice on academic writing:
 Please consider some remarks on mathematical writing:
 \begin{itemize}
     \item In mathematical writing, \enquote{we} is often used in the meaning of \enquote{the reader and the author}, e.\,g., \enquote{in the following, we consider the deduction theorem of first-order logic}.
-    This is absolutely appropriate and we advice you to use it for you text. Be careful, as this has to be distinguished from other usages of \enquote{we}.   
+    This is absolutely appropriate and we advise you to use it for your text. Be careful, as this has to be distinguished from other usages of \enquote{we}.   
     For instance, in the sentence \enquote{in the following, we present the deduction theorem of first-order logic} we refers only to the authors.
 %    This is only appropriate if there multiple authors, which is not the case for your thesis.
     The usage of \enquote{I} is very uncommon in computer science and we recommend not to use \enquote{I} in scientific texts. 
-    \item Do not intermingle the meta-language with the language of formulas. For instance, do not write \enquote{$\forall A$  with \( C=A\cap B \), there \( \exists x \) such that \( x\in C \).} and write instead \enquote{for all sets \( A \) with \( C=A\cap B \), there exists some \( x \) such that \( x\in C \)}.
+    \item Do not intermingle the meta-language with the language of formulas.
     \item Avoid formulas at the start of a sentence.
     
-    \item Avoid consecutive formulas. For instance, instead of writing \enquote{We obtain that  for \( A \) \( x\in A \) holds}, rather write \enquote{We obtain that \( x\in A \) holds for \( A \)}.
+    \item Avoid consecutive formulas.
     
     \item Ideally, definitions, propositions and theorems are written in a way such that they are understandable without reading the surroundings. Especially, all mathematical objects used are denoted and defined explicitly.
     Furthermore, definitions, propositions, theorems and proofs should not contain explanations or other superfluous content. 
@@ -505,6 +590,15 @@ Please consider some remarks on mathematical writing:
     Especially do not use the same symbol or variable for different mathematical objects.
     For example, do not use \( A \) to denote a set in one sentence and use \( A \) to denote a formula in another sentence.
 \end{itemize}
+Some examples:
+\begin{examples}
+\badgood{\enquote{$\forall A$ with \( C=A\cap B \), there \( \exists x \) such that \( x\in C \).}}{\enquote{For all sets \( A \) with \( C=A\cap B \), there exists some \( x \) such that \( x\in C \).}}
+\badgood{\enquote{We obtain that for \( A \) \( x\in A \) holds.}}{\enquote{We obtain that \( x\in A \) holds for \( A \).}}
+\badgood{\enquote{\( f \) is monotone.}}{\enquote{The function \( f \) is monotone.}}
+\badgood{\enquote{In [12] it was shown that \ldots}}{\enquote{Knuth et al.~[12] showed that \ldots}}
+\badgood{\enquote{An AF is \ldots} (abbreviation not introduced)}{\enquote{An argumentation framework (AF) is \ldots}}
+\badgood{\enquote{We don't consider \ldots}}{\enquote{We do not consider \ldots}}
+\end{examples}
 Find more on mathematical writing, e.\,g., in the text by Knuth et al. \cite{Knuth2005}. 
 
 \pagebreak[3]
@@ -515,10 +609,11 @@ The document system \LaTeX\ supports you in writing good documents.
 \begin{itemize}
     \item If you are using \LaTeX\ for the first time, you should read a couple of
     beginner’s guides from the web.
-    \item Use \LaTeX\ environments for examples, definitions, and theorems.
+    \item Use \LaTeX\ environments for examples, definitions, and theorems. The \LaTeX-template of the \emph{Artificial Intelligence Group} already provides the environments \texttt{definition}, \texttt{theorem}, \texttt{proposition}, \texttt{lemma}, \texttt{corollary}, \texttt{example}, \texttt{observation}, and \texttt{remark}.
     \item Use ’ instead of ‘ for contractions: “the agent’s action” instead of “the agent‘s action”.
     \item A new paragraph is introduced by an empty line, do not use \texttt{\textbackslash\textbackslash} for manual line breaks.
     \item Use the \texttt{\textbackslash label\{...\}} and \texttt{\textbackslash ref\{...\}} features from \LaTeX\ whenever possible. Instead of writing \enquote{the algorithm described in Section 3 has linear runtime}, label your algorithms and write \enquote{Algorithm 3 has linear runtime}.
+    \item Place captions of tables \emph{above} the table and captions of figures \emph{below} the figure.
     \item Only include high-quality raster graphics in your document or, even better, only use vector graphics. The best results are obtained by drawing figures directly in \LaTeX, e.\,g., PGF/TikZ is great for preparing figures.
 \end{itemize}
 \smallskip
@@ -537,7 +632,7 @@ Your text's body only contains citation marks, which refer to the corresponding 
 \LaTeX\ supports you in this activity with the tool \hologo{BibTeX}.
 Please use one of the following citation styles for your text: a numerical reference style, i.\,e., the reference is a numeric number, e.\,g., like \cite{Knuth2005}, or the style \enquote{alpha}, i.\,e., abbreviation of authors names and year or the cited work, e.\,g., the entry \cite{OSE2013} would be presented as [OSE13].
 
-There are different types of citations. In computer science, verbatim citations are unusual and should be avoided. However, if a verbatim quote must be given, the use quotation marks is required; citations with multiple lines are indented.
+There are different types of citations. In computer science, verbatim citations are unusual and should be avoided. However, if a verbatim quote must be given, the use of quotation marks is required; citations with multiple lines are indented.
 The most common type of citation applies when using a result from the literature. 
 Citation references should be put on the corresponding location and are \emph{never} put outside of sentences, which means if they are at the end of a sentence, they are put before the period.
 Strictly saying, references are not part of the text, and consequently, sentences cannot refer to references.
@@ -557,132 +652,34 @@ You should not copy parts of text from other works.
 However, especially for background chapters, you might take inspiration from some specific work.
 In such cases do \textbf{not} add a reference on each line. Instead, you should start the corresponding paragraph or section with something similar to \enquote{The following introduction on propositional logic is inspired by the presentation of Beierle and Kern-Isberner [8]}.
 
+\subsection{Writing a Thesis}\label{sec:writingthesis}
 
-%
-%
-	%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
- %
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
+Apart from the recommendations given above on writing scientific texts, we have the following advice for you.
 
+\noindent\textbf{Finalisation and Time.}
+Typically, a thesis is a longer document.
+Consequently, finalisation and writing take much longer than finalising a seminar paper. Because of that, you have to plan more ahead.
 
-%
-%
-%
-%
-%
-%
-%
-
-
-
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-	
-%
-%
-%
-%
-%
-%
+\noindent\textbf{Scientific Contributions.}
+With your thesis, you will demonstrate your ability to work on a research problem with the tools and knowledge you learned.
+A more or less special aspect (in comparison to other modules) of thesis writing is producing a scientific contribution, which is especially important for master theses.
+There are many types of contributions your thesis might contain and in the following, we list potential contributions:
+\begin{itemize}
+    \item comprehensive and insightful summarisation of the state-of-the-art
+    \item identification of research questions and problems
+    \item instantiations and implementations of approaches
+    \item new theorems with their proofs
+    \item new concepts and/or algorithms for dealing with problems
+    \item rigorous evaluations
+    \item and many more.
+\end{itemize}
+Being aware of your own contributions and letting the reader know about them is an aspect of academic writing.
+We encourage you to highlight your contributions in the text, and also in the abstract, the introduction or the summary of your thesis.
 
 \section{Scientific Talks}
-%
 Giving talks is part of academic culture to communicate research results.
 In the following, we give you general advice on preparing a scientific presentation.
+In general, you should use the beamer templates of the \emph{Artificial Intelligence Group} for all your presentations.\footnote{\url{https://github.com/aig-hagen/aig-templates}}
 
 \subsection{General Structure of Talks}
 
@@ -694,7 +691,7 @@ following sections (in that order):
     
 \smallskip
 \noindent\textbf{Motivation.} What is the motivation of the work you are going to present in this talk? What problems
-    are addressed? The motivation of a talk should be the given in the first 1–2 slides of the presentation
+    are addressed? The motivation of a talk should be given in the first 1–2 slides of the presentation
     and should even come before a table of contents. A table of contents can even be omitted for small talks (10–15 minutes), but a motivation is mandatory.
     
 \smallskip
@@ -755,164 +752,15 @@ When preparing your talk and during your presentation please keep in mind the fo
     
     \item Special effects often do not add value to your slides.
     For example, when you want to hide some parts of a slide do not blur them but hide them completely. 
-    The rationale is that tour audience will always try to read what to want to hide from them, this is an unavoidable human reaction. 
+    The rationale is that your audience will always try to read what you want to hide from them, this is an unavoidable human reaction. 
     %    Unfortunately, the blurring is the default setting for many templates in beamer but you can disable this by adding the command \texttt{\textbackslash setbeamercovered{transparent=0}}     to the preamble.
     
     
     \item Add slide numbers to your slides. This makes it easier for the audience to refer to a specific slide later
-    in the discussion phase.
+    in the discussion phase. The beamer template of the \emph{Artificial Intelligence Group} (see Section~\ref{sec:oberseminar}) already shows slide numbers and hides covered content completely.
     \item Do not add programming code to your presentation. If you are presenting an algorithm, simplified pseudo code and examples are sufficient.
 \end{itemize} 
 
-\section{Bachelor and Master Theses}
-If you are interested in writing a thesis with the \emph{Artificial Intelligence Group}, please have a look on the AIG webpage\footnote{\url{https://www.fernuni-hagen.de/aig/lehre/abschlussarbeiten/index.shtml}}. Note that a necessary requirement for writing a thesis with the \emph{Artificial Intelligence Group} is that you have participated and successfully finished at least one of our courses\footnote{\url{https://www.fernuni-hagen.de/aig/lehre/lehrveranstaltungen/index.shtml}}.
-
-In the following sections, we consider organisational aspects that apply to theses and some aspects of writing a thesis.
-
-\subsection{Typical Procedure}\label{sec:thesis_procedure}
-\begin{figure}[th!]
-    \centering
-    \sffamily
-    \includegraphics[width=15cm]{flowchart_english.pdf}
-    
-    \caption{Course of action when writing a thesis at the Artificial Intelligence Group.}\label{fig:flow}
-\end{figure}
-%
-Figure~\ref{fig:flow} provides the typical process for writing a thesis at the \emph{Artificial Intelligence Group}.
-After you agree with your supervisor on a thesis topic, your supervisor will typically instruct you to prepare an thesis proposal document.
-After finishing the proposal document, an introduction talk is scheduled in the weekly seminar (called the \emph{Oberseminar}) of the \emph{Artificial Intelligence Group}. At the same time, you will officially request to register your thesis at the examination office.
-Together with the permit for writing the thesis you obtain the official time limit determined for your thesis.
-You will present in the \emph{Oberseminar} what you are planning to do in your thesis.
-After that, you will work on your thesis. We recommend making an agreement with your supervisor on how to exchange information and how to obtain feedback.
-When the thesis is finalised, you submit your thesis. When your thesis is submitted, you contact your supervisor and ask to schedule a presentation of your results in the \emph{Oberseminar}.
-Successfully presenting your thesis is the last component of the \enquote{thesis module}.
-Two reviewers will write reports and grade your thesis.
-%In the remaining parts of this document, we give you more information and advice on performing each step.
-
-\subsection{Directives for Writing a Thesis at the Artificial Intelligence Group}
-The writing of a thesis at the \emph{Artificial Intelligence Group} is regulated as follows.
-If not agreed otherwise, the procedure is as described as in Section \ref{sec:thesis_procedure}. When communicating with your supervisor, please respect the remarks from Section~\ref{sec:feedback}.
-Other aspects are listed in the following:
-
-
-\noindent\textbf{German vs English.}
-You can write your thesis in German or English.
-%but we encourage you to write your thesis in English. 
-%Writing your thesis in English is especially considerable for master theses (but also for bachelor's theses). 
-In any case, the thesis proposal document should be written in the same language as you write your thesis.
-Whether you write your thesis in German or English, the introductory talk on your thesis in the \emph{Oberseminar} has to be in English and your final talk in the \emph{Oberseminar} should be in English. See also the corresponding section above.
-
-Be aware that English is the scientific language of computer science. Consequently, the relevant literature you will read for your thesis is written in English, and the terminology of the research area is only available in English. In addition, some of your professional contacts in the future will likely be in English. For this reason, we would like to encourage you, especially if you are enrolled in a Master's program, to consider writing your thesis in English.
-
-\noindent\textbf{Usage of \LaTeX.}
-We require that you write your thesis with \LaTeX.
-The \emph{Artificial Intelligence Group} group provides a \LaTeX-template for bachelor and master theses, and for proposals:
-\begin{center}
-    \url{https://github.com/aig-hagen/aig-templates/tree/master/AIG_paper}
-\end{center}
-It is mandatory that you write your thesis proposal and your thesis using this \LaTeX-template.
-
-
-\noindent\textbf{Talks in the Oberseminar.}
-When you are writing a thesis at the \emph{Artificial Intelligence Group} it is mandatory to give talks of your thesis topic and your results.
-These talks will be presented in the \emph{Oberseminar} of the \emph{Artificial Intelligence Group}. We summarise the remarks on talks for your thesis:
-\begin{itemize}
-    
-    \item It is recommended that you give an introductory talk and required that you give a talk after finishing your thesis.
-    \begin{itemize}
-        \item The introductory talk is \textbf{15 minutes} long. This talk should give the audience an overview on the context, what is the research question and what do you plan to do. The introductory talk must be given in English.
-        \item The talk on your finished thesis is \textbf{30 minutes} long. This talk should give the audience an overview on the context, what is the research question, what has been achieved and how you achieved this.
-    \end{itemize}
-    
-    \item Contact our secretary's office to schedule your Oberseminar talks.
-    
-    \item Your supervisor will include you to the weekly \emph{Oberseminar}. We do not want to oblige you to join the Oberseminar, however, we strongly recommend to you to join the \emph{Oberseminar}, whenever it is possible for you.
-    
-    \item We provide you with a \LaTeX-template for your presentations that shall be used:
-    \begin{center}
-        \url{https://github.com/aig-hagen/aig-templates/tree/master/AIG_beamer}
-    \end{center}
-\end{itemize}
-
-
-
-
-\subsection{Remarks on Writing Theses}
-
-Apart from the recommendations given above on writing scientific texts, we have the following advice for you.
-
-\noindent\textbf{Finalisation and Time.}
-Typically, a thesis is a longer document.
-Consequently, finalisation and writing take much longer than finalising a seminar paper. Because of that, you have to plan more ahead.
-
-\noindent\textbf{Scientific Contributions.}
-With your thesis, you will demonstrate your ability to work on a research problem with the tools and knowledge you learned.
-A more or less special aspect (in comparison to other modules) of thesis writing is producing a scientific contribution, which is especially important for master theses.
-There are many types of contributions your thesis might contain and in the following, we list potential contributions:
-\begin{itemize}
-    \item comprehensive and insightful summarisation of the state-of-the-art
-    \item identification of research questions and problems
-    \item instantiations and implementations of approaches
-    \item new theorems with their proofs
-    \item new concepts and/or algorithms for dealing with problems
-    \item rigorous evaluations
-    \item and many more.
-\end{itemize}
-%Besides developing such contributions, you also have to present your work in a scientifically adequate way. While there are many forms, the two forms of presentation you will encounter in your thesis are the textual presentation (the thesis itself) and talks about your work. This includes finding a good outline, shaping a story, layout your text, consider page limits, and the many other things as fonts, grammar and orthography, dealing with literature, etc.
-Being aware of your own contributions and letting the reader know about them is an aspect of academic writing.
-We encourage you to highlight your contributions in the text, and also in the abstract, the introduction or the summary of your thesis.
-
-\subsection{Evaluation criteria}
-The evaluation criteria of both bachelor and master theses are first and foremost presentation quality, formal accuracy, and scientific rigor. Since a thesis is a scientific publication, it is expected that it also provides a scientific contribution. However, since results of a thesis are not easily predictable, even a negative result (such that a particular formal approach does not work) may be a plausible outcome for a thesis, if it is presented in a scientifically objective manner. More concretely, a thesis will be evaluated using the following \emph{three} assessment criteria:
-\begin{enumerate}
-	\item \textbf{Content}: Has previous research been understood and explained in a good manner? Is the work correctly situated in the scientific context and are related works cited properly? Did the expected results match the promised work from the thesis proposal? Do the results constitute an interesting scientific publication?
-	\item \textbf{Form}: Is the thesis well-structured and easy to follow? Were mathematical and other tools used in a professional way? Is the bibliography complete and well-organised? Are formal results proven in a mathematically correct manner? Are experiments described in detail and results discussed objectively?
-	\item \textbf{Presentation}: Is the language scientifically accurate and appropriate? Is the text well-written and without grammatical errors? Is the typesetting professional?	
-\end{enumerate}
-The assessment criteria are identical for bachelor and master theses. However, a master thesis is expected to provide a deeper analysis, a more thorough discussion of the thesis topic, and, in particular, some measurable scientific contribution. A good bachelor thesis, on the other hand, can also ``just'' be about implementation and evaluation of already existing scientific contributions.
-
-For evaluating bachelor and master theses we are using the evaluation sheet given in Appendix~\ref{app:eval} (in German). This sheet contains detailed information on the concrete evaluation criteria.
-
-\section{Seminars and Research Labs}
-In the seminars of the \emph{Artificial Intelligence Group}, you will get a research topic on which you will write a seminar paper and give a talk on. Research labs additionally include some form of practical aspect and group work.
-%
-%\subsection{Directives}
-A seminar and a research lab typically consist of an initial meeting, a working phase, and the final presentation.
-
-\smallskip
-\noindent\textbf{Initial meeting.} This meeting will provide you with the most important dates and basic regulations of the seminar/research lab.  After this meeting, you will get your seminar/research lab topic. 
-
-\smallskip
-\noindent\textbf{Your paper.}
-During the working phase, you can ask the seminar/research lab organiser for feedback on you paper. Please make use of this opportunity to obtain feedback.
-
-We require that you write your papers with \LaTeX.
-The \emph{Artificial Intelligence Group} group provides a \LaTeX-template for seminar papers and research lab reports:
-\begin{center}
-    \url{https://github.com/aig-hagen/aig-templates/tree/master/AIG_paper}
-\end{center}
-It is mandatory that you write your documents using these \LaTeX-templates. Due to the limited length of seminar papers and lab reports, these usually do not feature a table of contents.
-
-\smallskip
-\noindent\textbf{Presentations.}
-For passing the seminar/research lab, it is mandatory that you will give an oral presentation on your topic and that you visit all presentations of the other students participating in the seminar/research lab. 
-Usually, the presentations will be given only via Zoom.
-The initial meeting will provide you with dates when the presentations take place.
-The \emph{Artificial Intelligence Group} provides a \LaTeX-template for presentations that shall be used for presentations:
-\begin{center}
-    \url{https://github.com/aig-hagen/aig-templates/tree/master/AIG_beamer}
-\end{center}
-
-\smallskip
-\noindent\textbf{Evaluation criteria.} 
-The evaluation criteria of both seminars and research labs are first and foremost presentation quality, formal accuracy, and scientific rigor.
-
-For seminars, you will receive a separate grade for the presentation and the paper, the final grade is the \emph{average} of these two grades (rounded to the next valid better grade).
-
-For research labs, the whole student group is evaluated in terms of their overall performance, the quality of their final report, the quality of intermediate and final presentation, as well as aspects related to group organisation and software quality. Each student receives as her/his final individual grade the grade of the group, but if a student performed significantly above or below the group average, her/his grade may be slightly changed from the group grade.
-
-For evaluating presentations and papers of seminars on the one hand and research lab groups and individual contributions in those on the other hand, we are using the evaluation sheets given in Appendix~\ref{app:eval} (in German). These sheets contain detailed information on the concrete evaluation criteria.
-	
     \begin{thebibliography}{9}
         \bibitem{Knuth2005}
         Donald E. Knuth, Tracy Larrabee, and Paul M. Roberts. Mathematical Writing. 2005, 
@@ -929,6 +777,7 @@ For evaluating presentations and papers of seminars on the one hand and research
 \appendix
 \vfill
 \section{Evaluation sheets}\label{app:eval}
+The following evaluation sheets (version 2.0, in German) are used for bachelor and master theses, seminar talks, seminar papers, and research labs.
 \includepdf[pages=-]{review_thesis.pdf}
 \includepdf{kurzgutachten_praesentation.pdf}
 \includepdf{kurzgutachten_ausarbeitung.pdf}

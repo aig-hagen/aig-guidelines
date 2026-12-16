@@ -1,0 +1,9 @@
+# LaTeX build artefacts (aig_guide.pdf, flowchart_english.pdf and the evaluation sheets are tracked)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.texpadtmp/

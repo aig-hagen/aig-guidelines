@@ -12,7 +12,10 @@
 \tikzset{
     box/.style={rectangle,rounded corners,fill=aigblue,draw=aigyellow,text=white,text width=4cm,text centered,inner sep=4,thick},
     arrow/.style={very thick,->,draw=aigyellow,>=stealth},
+    % boxes changed in the current version: blue text on white
+    changed/.style={fill=white,text=changedcolor,draw=changedcolor},
 }
+\definecolor{changedcolor}{RGB}{0,0,230}
 
 \begin{document}
 
@@ -23,16 +26,16 @@
       \node[box,minimum height=1.2cm](b2) at (-5.2,-2){Consider the advertised topics on our homepage};
       \node[box,minimum height=1.2cm](b3) at (0,-2){Get in contact with the respective team member};
       \node[box,minimum height=1.2cm](b4) at (5.2,-2){Find a team member working in the field};
-      \node[box](b5) at (0,-4){Write a proposal\\ for your topic};
+      \node[box,text width=4.6cm](b5) at (0,-4){Write a proposal and sign the statement};
       \node[box](b6) at (0,-6){Discuss your proposal\\ with a professor};
       \node[circle=2,fill=aigyellow,inner sep=1.2](b6_a) at (0, -7.5) {};
       \node[circle=2,fill=aigyellow,inner sep=1.2](b6_b) at (0, -9) {};
       \node[box](b7) at (-5,-9){Present your proposal in the Oberseminar (15 Minutes, English)};
-      \node[box](b8) at (5,-9){Formally register your thesis at the examination office};
-      \node[box,text width=4.6cm](b9) at (0,-11){Work on your thesis; stay in contact with your advisor; Attend the Oberseminar};
-      \node[box,text width=4.6cm](b10) at (0,-14){Finalise your thesis; restricted contact to your advisor};
+      \node[box,text width=4.6cm](b8) at (5,-9){Formally register your thesis (form via your supervisor)};
+      \node[box,text width=4.6cm](b9) at (0,-11){Work on your thesis; inform your advisor regularly; attend the Oberseminar};
+      \node[box,text width=4.6cm](b10) at (0,-14){Finalise your thesis; no more questions in the last month};
       \node[box](b11) at (0,-16){Submit your thesis\\ via Moodle};
-      \node[box,text width=4.2cm](b12) at (0,-19){Present your thesis in the Oberseminar (30 Minutes)};
+      \node[box,text width=4.2cm](b12) at (0,-19){Present your thesis in the Oberseminar};
       \node[box](b13) at (0,-21){Receive your evaluation};
 
       
